@@ -4,7 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useI18n } from "@/i18n/client";
 
-type Props = { className?: string; variant?: "horizontal" | "stacked"; flush?: boolean };
+type Props = {
+  className?: string;
+  variant?: "horizontal" | "stacked";
+  flush?: boolean;
+};
 
 const ALT = "Thai Prakhop Herbal Massage Studio";
 
@@ -22,18 +26,18 @@ export default function Logo({
     >
       {variant === "stacked" ? (
         <Image
-          src="/images/logo-stack.png"
+          src="/images/logo-stack-v3.png"
           alt=""
-          width={1108}
-          height={1008}
+          width={915}
+          height={829}
           className="h-28 w-auto object-contain sm:h-36"
         />
       ) : (
         <Image
-          src="/images/logo-wordmark.png"
+          src="/images/logo-wordmark-v3.png"
           alt=""
-          width={1954}
-          height={519}
+          width={921}
+          height={244}
           priority
           data-nav-logo
           className={

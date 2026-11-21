@@ -49,27 +49,37 @@ export default async function AuthShell({
             preserveAspectRatio="none"
             aria-hidden
           >
-            <path d={WAVE_EDGE} fill="none" stroke="#D6B878" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <path
+              d={WAVE_EDGE}
+              fill="none"
+              stroke="#D6B878"
+              strokeWidth="1.5"
+              vectorEffect="non-scaling-stroke"
+            />
           </svg>
         </div>
 
         <div className="relative z-10 flex h-full flex-col items-start p-5 sm:p-7 lg:max-w-[68%] lg:p-10 lg:pt-9">
           <Image
-            src="/images/logo-stack.png"
+            src="/images/logo-stack-v3.png"
             alt="Thai Prakhop Herbal Massage Studio"
-            width={1108}
-            height={1008}
+            width={915}
+            height={829}
             priority
             className="h-20 w-auto rounded-xl bg-ivory object-contain p-1.5 sm:h-24 lg:h-28"
           />
           <div className="mt-5 hidden max-w-[16rem] lg:block">
-            <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-gold uppercase">{t.account.authTagline}</p>
+            <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-gold uppercase">
+              {t.account.authTagline}
+            </p>
             <p className="mt-3 text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-white">
               {t.hero.title1}
               <br />
               {t.hero.title2}
             </p>
-            <p className="mt-3 text-[0.92rem] leading-relaxed text-white/80">{t.hero.text}</p>
+            <p className="mt-3 text-[0.92rem] leading-relaxed text-white/80">
+              {t.hero.text}
+            </p>
           </div>
         </div>
       </aside>
@@ -79,7 +89,10 @@ export default async function AuthShell({
           <nav aria-label={t.nav.breadcrumb}>
             <ol className="flex flex-wrap items-center gap-1.5 text-[0.78rem]">
               <li>
-                <Link href={href("/")} className="font-medium text-forest transition hover:text-forest-dark">
+                <Link
+                  href={href("/")}
+                  className="font-medium text-forest transition hover:text-forest-dark"
+                >
                   {t.nav.home}
                 </Link>
               </li>

@@ -21,18 +21,49 @@ import {
 } from "@/components/Icons";
 import type { AdminArea } from "@/lib/admin-areas";
 
-const mainLinks: { href: string; label: string; icon: ComponentType<SVGProps<SVGSVGElement>>; area?: AdminArea; owner?: boolean }[] = [
+const mainLinks: {
+  href: string;
+  label: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  area?: AdminArea;
+  owner?: boolean;
+}[] = [
   { href: "/admin", label: "Dashboard", icon: HomeIcon, area: "dashboard" },
-  { href: "/admin/bookings", label: "Bookings", icon: CalendarIcon, area: "bookings" },
+  {
+    href: "/admin/bookings",
+    label: "Bookings",
+    icon: CalendarIcon,
+    area: "bookings",
+  },
   { href: "/admin/prices", label: "Prices", icon: LeafIcon, area: "prices" },
-  { href: "/admin/closed-days", label: "Closed days", icon: CalendarOffIcon, area: "closed" },
+  {
+    href: "/admin/closed-days",
+    label: "Closed days",
+    icon: CalendarOffIcon,
+    area: "closed",
+  },
   { href: "/admin/loyalty", label: "Loyalty", icon: StarIcon, owner: true },
   { href: "/admin/admins", label: "Admins", icon: UserIcon, owner: true },
 ];
 
-const recordLinks: { href: string; label: string; icon: ComponentType<SVGProps<SVGSVGElement>>; area: AdminArea }[] = [
-  { href: "/admin/notifications", label: "Notifications", icon: BellIcon, area: "notifications" },
-  { href: "/admin/activity", label: "Activity", icon: ClockIcon, area: "activity" },
+const recordLinks: {
+  href: string;
+  label: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  area: AdminArea;
+}[] = [
+  {
+    href: "/admin/notifications",
+    label: "Notifications",
+    icon: BellIcon,
+    area: "notifications",
+  },
+  {
+    href: "/admin/activity",
+    label: "Activity",
+    icon: ClockIcon,
+    area: "activity",
+  },
 ];
 
 function NavItem({
@@ -40,11 +71,18 @@ function NavItem({
   pathname,
   onNavigate,
 }: {
-  link: { href: string; label: string; icon: ComponentType<SVGProps<SVGSVGElement>> };
+  link: {
+    href: string;
+    label: string;
+    icon: ComponentType<SVGProps<SVGSVGElement>>;
+  };
   pathname: string;
   onNavigate?: () => void;
 }) {
-  const active = link.href === "/admin" ? pathname === "/admin" : pathname.startsWith(link.href);
+  const active =
+    link.href === "/admin"
+      ? pathname === "/admin"
+      : pathname.startsWith(link.href);
   const Icon = link.icon;
   return (
     <Link
@@ -52,7 +90,9 @@ function NavItem({
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={`flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[0.84rem] font-medium transition ${
-        active ? "bg-forest text-white" : "text-sage hover:bg-forest/5 hover:text-ink"
+        active
+          ? "bg-forest text-white"
+          : "text-sage hover:bg-forest/5 hover:text-ink"
       }`}
     >
       <Icon className="h-[1.15rem] w-[1.15rem]" />
@@ -61,7 +101,11 @@ function NavItem({
   );
 }
 
-function allowed(link: { area?: AdminArea; owner?: boolean }, owner: boolean, areas: readonly AdminArea[]) {
+function allowed(
+  link: { area?: AdminArea; owner?: boolean },
+  owner: boolean,
+  areas: readonly AdminArea[],
+) {
   if (link.owner) return owner;
   if (!link.area) return true;
   return owner || areas.includes(link.area);
@@ -94,10 +138,10 @@ function Sidebar({
         className={`block ${onNavigate ? "me-10" : ""}`}
       >
         <Image
-          src="/images/logo-wordmark.png"
+          src="/images/logo-wordmark-v3.png"
           alt="Thai Prakhop Herbal Massage Studio"
-          width={1954}
-          height={519}
+          width={921}
+          height={244}
           priority
           className="h-auto w-full object-contain"
         />
@@ -105,7 +149,12 @@ function Sidebar({
 
       <nav aria-label="Admin" className="mt-8 space-y-1">
         {links.map((link) => (
-          <NavItem key={link.href} link={link} pathname={pathname} onNavigate={onNavigate} />
+          <NavItem
+            key={link.href}
+            link={link}
+            pathname={pathname}
+            onNavigate={onNavigate}
+          />
         ))}
         {canBook ? (
           <Link
@@ -120,7 +169,12 @@ function Sidebar({
         {records.length > 0 ? (
           <div className="mt-3 border-t border-sand pt-3">
             {records.map((link) => (
-              <NavItem key={link.href} link={link} pathname={pathname} onNavigate={onNavigate} />
+              <NavItem
+                key={link.href}
+                link={link}
+                pathname={pathname}
+                onNavigate={onNavigate}
+              />
             ))}
           </div>
         ) : null}
@@ -133,15 +187,21 @@ function Sidebar({
           className="flex items-center gap-3 rounded-full px-1 py-1 transition hover:bg-forest/5"
         >
           <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-forest text-[0.95rem] font-medium text-white uppercase">
-            {avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : username.charAt(0)}
+            {avatarUrl ? (
+              <img
+                src={avatarUrl}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              username.charAt(0)
+            )}
           </span>
           <span className="min-w-0">
             <span className="block truncate text-[0.84rem] font-medium text-ink">
               {username}
             </span>
-            <span className="block text-[0.7rem] text-sage">
-              Edit profile
-            </span>
+            <span className="block text-[0.7rem] text-sage">Edit profile</span>
           </span>
         </Link>
 
@@ -194,7 +254,13 @@ export default function AdminShell({
   return (
     <div className="min-h-[calc(100vh/0.78)] bg-ivory font-display [zoom:0.78] lg:pl-[248px]">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] overflow-y-auto border-r border-sand bg-ivory lg:block">
-        <Sidebar username={username} avatarUrl={avatarUrl} owner={owner} areas={areas} home={home} />
+        <Sidebar
+          username={username}
+          avatarUrl={avatarUrl}
+          owner={owner}
+          areas={areas}
+          home={home}
+        />
       </aside>
 
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-sand bg-ivory/90 px-3 backdrop-blur-md lg:hidden">
@@ -210,10 +276,10 @@ export default function AdminShell({
         </button>
         <Link href={home} className="absolute left-1/2 -translate-x-1/2">
           <Image
-            src="/images/logo-wordmark.png"
+            src="/images/logo-wordmark-v3.png"
             alt="Thai Prakhop Herbal Massage Studio"
-            width={1954}
-            height={519}
+            width={921}
+            height={244}
             priority
             className="h-9 w-auto max-w-[58vw] object-contain"
           />
@@ -253,7 +319,14 @@ export default function AdminShell({
           >
             <CloseIcon className="h-5 w-5" />
           </button>
-          <Sidebar username={username} avatarUrl={avatarUrl} owner={owner} areas={areas} home={home} onNavigate={() => setOpen(false)} />
+          <Sidebar
+            username={username}
+            avatarUrl={avatarUrl}
+            owner={owner}
+            areas={areas}
+            home={home}
+            onNavigate={() => setOpen(false)}
+          />
         </aside>
       </div>
 

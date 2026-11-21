@@ -51,7 +51,7 @@ export default async function BusinessJsonLd() {
     description: t.meta.description,
     url: absolute(localizePath(locale, "/")),
     image: absolute(OG_IMAGE.url),
-    logo: absolute("/images/logo-stack.png"),
+    logo: absolute("/images/logo-stack-v3.png"),
     ...(phone ? { telephone: phone } : {}),
     email: salonEmail(),
     address: { "@type": "PostalAddress", ...BUSINESS_ADDRESS },
