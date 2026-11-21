@@ -13,9 +13,12 @@ export function formatPhone(e164: string): string {
   return parsePhoneNumberFromString(e164)?.formatInternational() ?? e164;
 }
 
-/** The salon's public number, from the hosting panel. */
+/** Public salon number. CONTACT_PHONE in the hosting panel overrides this. */
+const SALON_PHONE = "+212766777200";
+
+/** The salon's public number, from the hosting panel when set. */
 export function salonPhone(): string | null {
-  return normalizePhone(process.env.CONTACT_PHONE || process.env.OWNER_WHATSAPP_PHONE || "");
+  return normalizePhone(process.env.CONTACT_PHONE || SALON_PHONE);
 }
 
 /** wa.me expects digits only; `text` pre-fills the message, the user still presses send. */

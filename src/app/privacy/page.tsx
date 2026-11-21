@@ -11,7 +11,8 @@ import { fmt } from "@/i18n/format";
 import { pageMetadata } from "@/i18n/seo";
 import { getI18n } from "@/i18n/server";
 import { RESERVATION_PATH } from "@/lib/navigation";
-import { formatPhone, normalizePhone } from "@/lib/phone";
+import { formatPhone, salonPhone } from "@/lib/phone";
+import { salonEmail } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getI18n();
@@ -47,8 +48,8 @@ export default async function PrivacyPage() {
   await connection();
   const { t, locale, href } = await getI18n();
   const p = t.privacy;
-  const phone = normalizePhone(process.env.CONTACT_PHONE || process.env.OWNER_WHATSAPP_PHONE || "");
-  const email = process.env.CONTACT_EMAIL?.trim() || null;
+  const phone = salonPhone();
+  const email = salonEmail();
   const updated = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     day: "numeric",
     month: "long",

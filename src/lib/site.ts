@@ -3,8 +3,23 @@ export const SITE_URL = (process.env.SITE_URL?.trim() || "https://touchsensespa.
 
 export const SITE_NAME = "THAI PRAKHOP";
 
+/** Public inbox. CONTACT_EMAIL in the hosting panel overrides this. */
+export const CONTACT_EMAIL = "thaiprakhop@gmail.com";
+
+export function salonEmail(): string {
+  return process.env.CONTACT_EMAIL?.trim() || CONTACT_EMAIL;
+}
+
 /** Share preview for WhatsApp, Facebook, Instagram…: 1200×630. */
 export const OG_IMAGE = { url: "/images/og.jpg", width: 1200, height: 630 } as const;
+
+/** Exact salon pin. Directions and the contact map both open this spot. */
+export const MAP_QUERY = "33.937172,-6.939844";
+export const MAP_URL = `https://maps.google.com/?q=${MAP_QUERY}`;
+
+export function mapEmbedSrc(locale: string): string {
+  return `https://maps.google.com/maps?q=${MAP_QUERY}&z=17&hl=${encodeURIComponent(locale)}&output=embed`;
+}
 
 export const BUSINESS_ADDRESS = {
   streetAddress: "42 Ave Al Haouz, 2nd floor",

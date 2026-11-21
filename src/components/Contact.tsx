@@ -1,10 +1,9 @@
 import { connection } from "next/server";
 import { getI18n } from "@/i18n/server";
 import { formatPhone, salonPhone, whatsappLink } from "@/lib/phone";
+import { mapEmbedSrc, MAP_URL, salonEmail } from "@/lib/site";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import Reveal from "./Reveal";
-
-const DEFAULT_ADDRESS = "2nd floor, 42 Ave Al Haouz, Rabat 10140";
 
 type Item = { icon: (p: React.SVGProps<SVGSVGElement>) => React.JSX.Element; label: string; value: string; href?: string; external?: boolean };
 
@@ -13,11 +12,8 @@ export default async function Contact() {
   await connection();
   const { t, locale } = await getI18n();
   const phone = salonPhone();
-  const configuredAddress = process.env.CONTACT_ADDRESS?.trim();
-  const address = configuredAddress || t.contact.address;
-  const email = process.env.CONTACT_EMAIL?.trim() || null;
-  const mapQuery = encodeURIComponent(`THAI PRAKHOP, ${configuredAddress || DEFAULT_ADDRESS}`);
-  const mapHref = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  const email = salonEmail();
+  const mapHref = MAP_URL;
 
   const items: Item[] = [];
   if (phone) {
@@ -30,7 +26,6 @@ export default async function Contact() {
       external: true,
     });
   }
-  items.push({ icon: PinIcon, label: t.contact.visitUs, value: address, href: mapHref, external: true });
   if (email) items.push({ icon: MailIcon, label: t.contact.email, value: email, href: `mailto:${email}` });
   items.push({ icon: ClockIcon, label: t.contact.hours, value: t.contact.hoursValue });
 
@@ -123,7 +118,7 @@ export default async function Contact() {
         <Reveal variant="right" delay={160} className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-sand bg-mist lg:aspect-auto lg:min-h-[480px]">
           <iframe
             title={t.contact.mapTitle}
-            src={`https://maps.google.com/maps?q=${mapQuery}&z=17&hl=${locale}&output=embed`}
+            src={mapEmbedSrc(locale)}
             className="absolute inset-0 h-full w-full"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

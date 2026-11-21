@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import { savePreferencesAction, type CustomerAuthState } from "@/app/account/actions";
 import {
   CheckIcon,
@@ -53,6 +53,12 @@ export default function PreferencesForm({
   const { t } = useI18n();
   const [state, action, pending] = useActionState(savePreferencesAction, initialState);
   const [step, setStep] = useState(0);
+  const [seenState, setSeenState] = useState(state);
+  if (state !== seenState) {
+    setSeenState(state);
+    const failed = fields.findIndex((name) => state.fieldErrors?.[name]);
+    if (failed >= 0) setStep(failed);
+  }
   const [answers, setAnswers] = useState<Record<Field, string>>({
     preferredMassage: "",
     wellnessGoal: "",
@@ -63,11 +69,6 @@ export default function PreferencesForm({
   const field = fields[step] ?? "preferredMassage";
   const titles = [t.account.qMassage, t.account.qGoal, t.account.qFrequency, t.account.qDiscovery];
   const serverError = state.fieldErrors?.[field];
-
-  useEffect(() => {
-    const failed = fields.findIndex((name) => state.fieldErrors?.[name]);
-    if (failed >= 0) setStep(failed);
-  }, [state]);
 
   function choose(name: Field, value: string) {
     setAnswers((current) => ({ ...current, [name]: value }));

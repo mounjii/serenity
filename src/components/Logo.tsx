@@ -18,25 +18,29 @@ export default function Logo({
     <Link
       href={href("/")}
       aria-label={`${ALT} — home`}
-      className={`inline-flex shrink-0 items-center ${variant === "horizontal" ? "h-10 sm:h-12 lg:h-14" : ""} ${className}`}
+      className={`inline-flex shrink-0 items-center ${className}`}
     >
       {variant === "stacked" ? (
         <Image
-          src="/images/logo-mark.png"
+          src="/images/logo-stack.png"
           alt=""
-          width={1024}
-          height={1024}
-          className="h-28 w-auto sm:h-36"
+          width={1108}
+          height={1008}
+          className="h-28 w-auto object-contain sm:h-36"
         />
       ) : (
         <Image
-          src="/images/logo-nav.png"
+          src="/images/logo-wordmark.png"
           alt=""
-          width={1024}
-          height={341}
+          width={1954}
+          height={519}
           priority
           data-nav-logo
-          className={`h-10 w-auto sm:h-12 lg:h-14 ${flush ? "" : "origin-left scale-[1.22]"}`}
+          className={
+            flush
+              ? "h-16 w-auto object-contain sm:h-20"
+              : "h-14 w-auto object-contain sm:h-16 lg:h-[4.25rem]"
+          }
         />
       )}
     </Link>

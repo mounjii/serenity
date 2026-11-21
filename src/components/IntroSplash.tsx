@@ -65,11 +65,11 @@ export default function IntroSplash() {
       {/* Plain img so the splash is on the first frame and skips the optimizer cache. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/logo-mark.png?v=4"
+        src="/images/logo-stack.png?v=6"
         alt=""
-        width={1024}
-        height={1024}
-        className="h-auto w-[min(78vw,420px)]"
+        width={1108}
+        height={1008}
+        className="h-auto w-[min(72vw,380px)] object-contain"
       />
     </div>
   );

@@ -4,14 +4,17 @@ import { localizePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { serviceText } from "@/i18n/services";
 import { NONCE_HEADER } from "@/lib/csp";
-import { normalizePhone } from "@/lib/phone";
+import { salonPhone } from "@/lib/phone";
 import {
   BUSINESS_ADDRESS,
   OG_IMAGE,
   OPENING_HOURS,
+  MAP_QUERY,
+  MAP_URL,
   SITE_NAME,
   SITE_URL,
   SOCIAL_LINKS,
+  salonEmail,
 } from "@/lib/site";
 import {
   getActiveServices,
@@ -33,16 +36,12 @@ export default async function BusinessJsonLd() {
   await connection();
   const { t, locale } = await getI18n();
   const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
-  const phone = normalizePhone(
-    process.env.CONTACT_PHONE || process.env.OWNER_WHATSAPP_PHONE || "",
-  );
+  const phone = salonPhone();
   const services = await loadServices();
   const prices = services.flatMap((s) =>
     s.options.map((o) => o.priceCents / 100),
   );
-  const mapQuery = encodeURIComponent(
-    `${SITE_NAME}, ${BUSINESS_ADDRESS.streetAddress}, ${BUSINESS_ADDRESS.addressLocality}`,
-  );
+  const [latitude, longitude] = MAP_QUERY.split(",").map(Number);
 
   const data = {
     "@context": "https://schema.org",
@@ -52,10 +51,12 @@ export default async function BusinessJsonLd() {
     description: t.meta.description,
     url: absolute(localizePath(locale, "/")),
     image: absolute(OG_IMAGE.url),
-    logo: absolute("/images/logo-mark.png"),
+    logo: absolute("/images/logo-stack.png"),
     ...(phone ? { telephone: phone } : {}),
+    email: salonEmail(),
     address: { "@type": "PostalAddress", ...BUSINESS_ADDRESS },
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+    geo: { "@type": "GeoCoordinates", latitude, longitude },
+    hasMap: MAP_URL,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [

@@ -26,7 +26,11 @@ const tajawal = Tajawal({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { metadataBase: new URL(SITE_URL), title: t.meta.title, description: t.meta.description };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t.meta.title, template: "%s" },
+    description: t.meta.description,
+  };
 }
 
 export const viewport: Viewport = {

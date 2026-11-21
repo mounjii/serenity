@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import { passwordResetAction, type PasswordResetState } from "@/app/account/actions";
 import PasswordField from "@/components/admin/PasswordField";
 import PhoneField from "@/components/account/PhoneField";
@@ -19,11 +19,13 @@ export default function ForgotPasswordForm() {
   const [state, action, pending] = useActionState(passwordResetAction, initialState);
   const [channel, setChannel] = useState<"email" | "phone">(state.channel);
   const [editing, setEditing] = useState(false);
+  const codeKey = `${state.step}:${state.destination}`;
+  const [editingKey, setEditingKey] = useState(codeKey);
+  if (state.step === "code" && editingKey !== codeKey) {
+    setEditingKey(codeKey);
+    setEditing(false);
+  }
   const onCode = state.step === "code" && !editing;
-
-  useEffect(() => {
-    if (state.step === "code") setEditing(false);
-  }, [state.step, state.destination]);
 
   return (
     <form action={action} className="mt-4 space-y-3">

@@ -55,12 +55,12 @@ export default async function AuthShell({
 
         <div className="relative z-10 flex h-full flex-col items-start p-5 sm:p-7 lg:max-w-[68%] lg:p-10 lg:pt-9">
           <Image
-            src="/images/logo-mark.png"
+            src="/images/logo-stack.png"
             alt="Thai Prakhop Herbal Massage Studio"
-            width={1024}
-            height={1024}
+            width={1108}
+            height={1008}
             priority
-            className="h-14 w-auto mix-blend-screen sm:h-16 lg:h-[4.75rem]"
+            className="h-20 w-auto rounded-xl bg-ivory object-contain p-1.5 sm:h-24 lg:h-28"
           />
           <div className="mt-5 hidden max-w-[16rem] lg:block">
             <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-gold uppercase">{t.account.authTagline}</p>

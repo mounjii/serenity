@@ -94,12 +94,12 @@ function Sidebar({
         className={`block ${onNavigate ? "me-10" : ""}`}
       >
         <Image
-          src="/images/logo-nav.png"
+          src="/images/logo-wordmark.png"
           alt="Thai Prakhop Herbal Massage Studio"
-          width={1024}
-          height={341}
+          width={1954}
+          height={519}
           priority
-          className="h-auto w-full"
+          className="h-auto w-full object-contain"
         />
       </Link>
 
@@ -210,12 +210,12 @@ export default function AdminShell({
         </button>
         <Link href={home} className="absolute left-1/2 -translate-x-1/2">
           <Image
-            src="/images/logo-nav.png"
+            src="/images/logo-wordmark.png"
             alt="Thai Prakhop Herbal Massage Studio"
-            width={1024}
-            height={341}
+            width={1954}
+            height={519}
             priority
-            className="h-9 w-auto"
+            className="h-9 w-auto max-w-[58vw] object-contain"
           />
         </Link>
         {owner || areas.includes("bookings") ? (

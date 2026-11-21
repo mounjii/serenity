@@ -29,11 +29,12 @@ export default function ProfilePhotoForm({
 }) {
   const [state, formAction, pending] = useActionState(action, initial);
   const [preview, setPreview] = useState<string | null>(null);
-  const shown = preview ?? src;
-
-  useEffect(() => {
+  const [previewSrc, setPreviewSrc] = useState(src);
+  if (src !== previewSrc) {
+    setPreviewSrc(src);
     setPreview(null);
-  }, [src]);
+  }
+  const shown = preview ?? src;
 
   useEffect(() => {
     return () => {
