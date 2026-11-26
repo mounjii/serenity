@@ -22,17 +22,17 @@ export function mapEmbedSrc(locale: string): string {
 }
 
 export const BUSINESS_ADDRESS = {
-  streetAddress: "42 Ave Al Haouz, 2nd floor",
-  addressLocality: "Rabat",
-  postalCode: "10140",
+  streetAddress: "MAGASIN N°07 C SAAD 1, Avenue Moulay Abdella",
+  addressLocality: "Harhoura, Temara",
+  postalCode: "12014",
   addressCountry: "MA",
 } as const;
 
 export const OPENING_HOURS = { opens: "10:00", closes: "22:00" } as const;
 
 export const SOCIAL_LINKS = {
-  instagram: "https://www.instagram.com/touchsensespa/",
-  facebook: "https://www.facebook.com/profile.php?id=61566777759531",
+  instagram: "https://www.instagram.com/thai_prakhop/",
+  facebook: "https://www.facebook.com/share/1A4BEnsect/",
 } as const;
 
 export const GOOGLE_REVIEW_URL = "https://g.page/r/Cb1fS01ZnfTPEAE/review";

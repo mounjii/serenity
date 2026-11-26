@@ -10,6 +10,8 @@ const fr: Dictionary = {
     confirmationTitle: "Votre réservation — THAI PRAKHOP",
     privacyTitle: "Politique de confidentialité — THAI PRAKHOP",
     privacyDescription: "Comment THAI PRAKHOP collecte, utilise et protège vos données personnelles.",
+    termsTitle: "Conditions d’utilisation — THAI PRAKHOP",
+    termsDescription: "Les règles pour réserver et venir chez THAI PRAKHOP, et pour utiliser ce site.",
     accountTitle: "Votre compte — THAI PRAKHOP",
     accountDescription: "Connectez-vous pour voir vos réservations et gérer votre compte THAI PRAKHOP.",
   },
@@ -127,27 +129,29 @@ const fr: Dictionary = {
     next: "Photos suivantes",
     close: "Fermer la photo",
     groups: {
+      entrance: "Entrée",
+      lounge: "Salon de détente",
       rooms: "Salles de soin",
-      atmosphere: "Ambiance du salon",
-      experience: "Expérience de massage",
-      details: "Détails bien-être",
+      duo: "Salle duo",
     },
     fallbackAlt: "Salon THAI PRAKHOP",
     alts: [
-      "Salle de massage avec drap en soie thaïe et bougies",
-      "Salle de soin avec table de massage et canapé",
-      "Tapis de massage thaï traditionnel éclairé par des lanternes",
-      "Salle de massage aux bougies avec fleurs de lotus",
-      "Espace d’attente avec un tableau d’éléphant",
-      "Accueil dans le couloir à la lumière chaleureuse",
-      "Étagère en bois avec lanternes et bougies",
-      "Comptoir d’accueil avec baumes thaïs et produits à base de plantes",
+      "Devanture THAI PRAKHOP avec l’enseigne aux pochons d’herbes",
+      "Entrée du salon avec la bannière THAI PRAKHOP et les portes vitrées décorées",
+      "Salle de massage duo avec deux tables habillées de soie thaïe",
+      "Salon de détente avec fauteuils et fresque thaïe",
+      "Fauteuils près des fenêtres sous une lumière chaleureuse",
+      "Table de massage avec drap en soie thaïe et bougies",
+      "Salle de soin avec des peintures de massage thaï",
+      "Table de massage avec serviette sous une œuvre thaïe",
+      "Salle de soin avec drap en soie à motifs et appliques murales",
+      "Salle duo vue d’en haut avec deux tables de massage préparées",
     ],
   },
   reels: {
     eyebrow: "Sur Instagram",
     title: "Nos reels",
-    text: "De courts aperçus du salon, au format vertical d’Instagram.",
+    text: "De courts aperçus du salon.",
     swipe: "Glisser",
     follow: "Nous suivre",
     clipLabel: "Reel Instagram THAI PRAKHOP",
@@ -163,11 +167,12 @@ const fr: Dictionary = {
     call: "Appeler",
     callUs: "Téléphone",
     visitUs: "Adresse",
+    location: "MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA",
     email: "E-mail",
     hours: "Horaires",
     hoursValue: "Lundi – dimanche · 10:00 – 22:00",
     greeting: "Bonjour THAI PRAKHOP, je souhaiterais avoir des informations.",
-    address: "2ème étage, 42 Ave Al Haouz, Rabat 10140",
+    address: "MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA",
     mapTitle: "Carte indiquant THAI PRAKHOP",
   },
   footer: {
@@ -176,7 +181,7 @@ const fr: Dictionary = {
     rights: "© {year} THAI PRAKHOP. Tous droits réservés.",
     privacy: "Confidentialité",
     bookings: "Réservations",
-    staff: "Espace salon",
+    terms: "Conditions d’utilisation",
     backToTop: "Retour en haut",
   },
   bookBar: { hours: "Tous les jours · 10:00 – 22:00" },
@@ -646,7 +651,7 @@ const fr: Dictionary = {
         title: "Qui sommes-nous",
         blocks: [
           {
-            p: "THAI PRAKHOP (« nous ») est un salon de massage situé au 2ème étage, 42 Ave Al Haouz, Rabat 10140, Maroc. Nous sommes responsables des données personnelles collectées via ce site.",
+            p: "THAI PRAKHOP (« nous ») est un salon de massage situé au MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA, Maroc. Nous sommes responsables des données personnelles collectées via ce site.",
           },
         ],
       },
@@ -751,6 +756,98 @@ const fr: Dictionary = {
     ],
     contactTitle: "Nous contacter",
     contactIntro: "Pour toute question sur vos données ou cette politique :",
+    contactPhone: "Téléphone / WhatsApp :",
+    contactEmail: "E-mail :",
+    contactSalon: "Au salon :",
+    book: "Réserver un massage",
+    backHome: "Retour à l’accueil",
+  },
+  terms: {
+    eyebrow: "Mentions légales",
+    title: "Conditions d’utilisation",
+    updated: "Dernière mise à jour : {date}",
+    intro:
+      "Ces conditions expliquent comment se passent la réservation et votre visite chez THAI PRAKHOP, ainsi que les règles d’utilisation de ce site. En réservant un soin ou en utilisant le site, vous les acceptez.",
+    sections: [
+      {
+        title: "Qui sommes-nous",
+        blocks: [
+          { p: "THAI PRAKHOP est un salon de massage situé au MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA, Maroc. Ce site appartient à THAI PRAKHOP." },
+        ],
+      },
+      {
+        title: "Réservation",
+        blocks: [
+          { p: "Vous pouvez réserver en ligne, par téléphone ou par WhatsApp. Une réservation est confirmée dès que vous recevez notre confirmation." },
+          { p: "Merci d’indiquer votre vrai nom et un numéro de téléphone où nous pouvons vous joindre. Nous pouvons vous contacter pour confirmer, déplacer ou annuler un rendez-vous si nécessaire." },
+        ],
+      },
+      {
+        title: "Arrivée, modification et annulation",
+        blocks: [
+          {
+            ul: [
+              "Merci d’arriver quelques minutes avant votre rendez-vous.",
+              "En cas de retard, votre séance peut être raccourcie pour ne pas faire attendre le client suivant ; le prix complet reste dû.",
+              "Si vous ne pouvez pas venir, prévenez-nous le plus tôt possible par téléphone ou WhatsApp afin que nous puissions proposer le créneau à quelqu’un d’autre.",
+              "Après plusieurs absences sans prévenir, nous pouvons refuser de nouvelles réservations en ligne.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Prix et paiement",
+        blocks: [
+          { p: "Les prix affichés sur le site sont en dirhams marocains (MAD) et peuvent changer. Le prix affiché au moment de la réservation s’applique à cette réservation. Le paiement se fait au salon, avant ou après la séance ; aucun paiement n’est demandé en ligne." },
+        ],
+      },
+      {
+        title: "Votre santé",
+        blocks: [
+          { p: "Nos massages sont des soins de bien-être, pas des soins médicaux. Avant la séance, informez votre thérapeute de tout problème de santé, blessure, allergie, grossesse ou opération récente. En cas de doute, demandez l’avis de votre médecin." },
+          { p: "Votre thérapeute peut adapter ou arrêter un soin s’il estime qu’il pourrait être dangereux pour vous." },
+        ],
+      },
+      {
+        title: "Respect au salon",
+        blocks: [
+          { p: "THAI PRAKHOP propose uniquement des massages professionnels et thérapeutiques. Tout comportement ou toute demande déplacée met fin immédiatement à la séance, le prix complet restant dû, et nous pouvons refuser toute réservation future." },
+        ],
+      },
+      {
+        title: "Effets personnels",
+        blocks: [
+          { p: "Merci de garder vos objets de valeur avec vous. THAI PRAKHOP n’est pas responsable des objets perdus ou volés laissés au salon." },
+        ],
+      },
+      {
+        title: "Comptes clients",
+        blocks: [
+          { p: "Si vous créez un compte, gardez vos identifiants confidentiels et les informations de votre profil exactes. Nous pouvons suspendre un compte utilisé de manière abusive." },
+        ],
+      },
+      {
+        title: "Utilisation du site",
+        blocks: [
+          { p: "Les textes, photos, vidéos et le logo de ce site appartiennent à THAI PRAKHOP et ne peuvent être copiés ou réutilisés sans notre autorisation. Nous faisons de notre mieux pour que les informations du site soient exactes et à jour, mais elles peuvent parfois contenir des erreurs." },
+          { p: "La manière dont nous traitons vos données personnelles est expliquée dans notre Politique de confidentialité." },
+        ],
+      },
+      {
+        title: "Droit applicable",
+        blocks: [
+          { p: "Ces conditions sont régies par le droit marocain. En cas de désaccord, nous chercherons d’abord une solution amiable avec vous." },
+        ],
+      },
+      {
+        title: "Modification de ces conditions",
+        blocks: [
+          { p: "Nous pouvons mettre à jour ces conditions de temps en temps. La date en haut de cette page indique leur dernière modification." },
+        ],
+      },
+    ],
+    contactTitle: "Nous contacter",
+    contactIntro: "Pour toute question sur ces conditions :",
     contactPhone: "Téléphone / WhatsApp :",
     contactEmail: "E-mail :",
     contactSalon: "Au salon :",

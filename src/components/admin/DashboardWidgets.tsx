@@ -52,7 +52,7 @@ export function NextAppointmentCard({ booking, isToday }: { booking: AdminBookin
   return (
     <button type="button" onClick={() => openBooking(booking.id)} className={`${className} w-full transition hover:border-black/25`}>
       {inner}
-      <ChevronRight className="absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-ink transition group-hover:translate-x-0.5" />
+      <ChevronRight className="absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-ink transition" />
     </button>
   );
 }

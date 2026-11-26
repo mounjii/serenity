@@ -172,6 +172,7 @@ export default function Navbar({
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
 
+            <LanguageSwitcher variant="icon" className="lg:hidden" />
             <button
               type="button"
               aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -223,9 +224,6 @@ export default function Navbar({
           style={{ transitionDelay: open ? "380ms" : "0ms" }}
           className={`space-y-3 pt-6 pb-4 transition-all duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
         >
-          <div className="flex justify-center pb-1">
-            <LanguageSwitcher variant="icon" />
-          </div>
           <Link
             href={href(RESERVATION_PATH)}
             onClick={close}

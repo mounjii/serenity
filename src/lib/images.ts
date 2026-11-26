@@ -27,7 +27,7 @@ export const images = {
   avatar: local("avatar"),
   cta: local("cta"),
   /** Real photos of the salon. */
-  gallery: Array.from({ length: 8 }, (_, i) => local(`space/space-${i + 1}`)),
+  gallery: Array.from({ length: 10 }, (_, i) => local(`space/salon-${i + 1}`)),
 };
 
 const imageBySlug: Record<string, string> = {

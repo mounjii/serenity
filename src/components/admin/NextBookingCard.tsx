@@ -25,7 +25,7 @@ export default function NextBookingCard({ booking, isToday }: { booking: AdminBo
     >
       <div className="flex items-center justify-between gap-3">
         {label}
-        <ArrowRight className="h-3.5 w-3.5 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink" />
+        <ArrowRight className="h-3.5 w-3.5 text-muted transition group-hover:text-ink" />
       </div>
       <p className="mt-3 text-[2rem] leading-none font-semibold tracking-[-0.03em] text-ink lining-nums tabular-nums">
         {booking.time}

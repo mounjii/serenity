@@ -187,7 +187,7 @@ function Stat({
   const t = tones[tone];
   return (
     <Link href={href} className={`group relative block rounded-2xl border p-3.5 transition sm:p-5 ${t.card}`}>
-      <ChevronRight className="absolute top-4 right-3 h-4 w-4 text-sage transition group-hover:translate-x-0.5 group-hover:text-ink sm:top-5 sm:right-4" />
+      <ChevronRight className="absolute top-4 right-3 h-4 w-4 text-sage transition group-hover:text-ink sm:top-5 sm:right-4" />
       <span className={`grid h-8 w-8 place-items-center rounded-full sm:h-9 sm:w-9 ${t.icon}`}>{icon}</span>
       <p className="mt-3 truncate text-[0.74rem] text-sage sm:text-[0.78rem]">
         {short ? (
@@ -293,7 +293,7 @@ function QuickActions() {
           >
             <a.icon className="h-4 w-4 text-sage" />
             <span className="flex-1">{a.label}</span>
-            <ChevronRight className="h-4 w-4 text-sage transition group-hover:translate-x-0.5 group-hover:text-ink" />
+            <ChevronRight className="h-4 w-4 text-sage transition group-hover:text-ink" />
           </Link>
         ))}
       </div>

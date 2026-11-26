@@ -234,7 +234,7 @@ function GoalChoice({
           {selected ? (
             <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-bronze" />
           ) : (
-            <ArrowRight className="mt-0.5 hidden h-4 w-4 shrink-0 text-ink-soft transition group-hover:translate-x-0.5 sm:block rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+            <ArrowRight className="mt-0.5 hidden h-4 w-4 shrink-0 text-ink-soft transition sm:block rtl:-scale-x-100" />
           )}
         </span>
         <span className="mt-1 text-[0.72rem] leading-snug font-light text-muted sm:text-[0.78rem]">{hint}</span>
@@ -361,7 +361,7 @@ function Results({
                     <span className="block font-semibold tracking-[-0.02em] text-[1.15rem] leading-tight text-ink">{serviceText(t, s).name}</span>
                     <span className="mt-0.5 block truncate text-[0.76rem] font-light text-muted">{localizedServiceDetails(t, s).summary}</span>
                   </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-ink-soft transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-ink-soft transition rtl:-scale-x-100" />
                 </button>
               );
             })}

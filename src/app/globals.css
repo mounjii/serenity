@@ -234,14 +234,6 @@ html.motion :is(a, button).rounded-full:hover {
   transform: translateY(-2px);
 }
 
-html.motion :is(a, button).rounded-full:hover svg {
-  translate: 3px 0;
-}
-
-html[dir="rtl"].motion :is(a, button).rounded-full:hover svg {
-  translate: -3px 0;
-}
-
 :is(a, button).rounded-full:focus-visible {
   outline: 2px solid var(--color-forest);
   outline-offset: 3px;
@@ -427,10 +419,8 @@ html[data-intro="play"] .hero-photo {
     transition: none;
   }
 
-  html.motion :is(a, button).rounded-full:hover,
-  html.motion :is(a, button).rounded-full:hover svg {
+  html.motion :is(a, button).rounded-full:hover {
     transform: none;
-    translate: none;
   }
 
   .animate-fade-up,

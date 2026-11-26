@@ -15,7 +15,7 @@ export default function ReelVideo({ src, poster, label }: { src: string; poster?
         if (entry.isIntersecting) video.play().catch(() => {});
         else video.pause();
       },
-      { threshold: 0.55 },
+      { threshold: 0.35 },
     );
     observer.observe(video);
     return () => observer.disconnect();

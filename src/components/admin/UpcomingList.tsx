@@ -58,7 +58,7 @@ export default function UpcomingList({ bookings, today, emptyText }: Props) {
                       <span className="hidden truncate text-[0.82rem] text-muted sm:block">{b.serviceName}</span>
                       <span className="flex items-center gap-3">
                         {b.status !== "CONFIRMED" && <StatusBadge status={b.status} />}
-                        <ArrowRight className="h-3.5 w-3.5 text-muted opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+                        <ArrowRight className="h-3.5 w-3.5 text-muted opacity-0 transition group-hover:opacity-100" />
                       </span>
                     </Link>
                   </li>

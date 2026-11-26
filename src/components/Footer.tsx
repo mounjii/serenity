@@ -66,7 +66,7 @@ export default async function Footer() {
             <nav aria-label={t.footer.treatments}>
               <p className="text-[0.72rem] font-medium tracking-[0.16em] text-sage uppercase">{t.footer.treatments}</p>
               <ul className="mt-3">
-                {treatments.slice(0, 4).map((service) => (
+                {treatments.map((service) => (
                   <li key={service.slug}>
                     <Link
                       href={href(`${RESERVATION_PATH}?service=${service.slug}`)}
@@ -116,11 +116,11 @@ export default async function Footer() {
             <Link href={href("/privacy")} className="inline-flex min-h-11 items-center text-[0.82rem] text-sage transition hover:text-forest">
               {t.footer.privacy}
             </Link>
+            <Link href={href("/terms")} className="inline-flex min-h-11 items-center text-[0.82rem] text-sage transition hover:text-forest">
+              {t.footer.terms}
+            </Link>
             <Link href={href(RESERVATION_PATH)} className="inline-flex min-h-11 items-center text-[0.82rem] text-sage transition hover:text-forest">
               {t.footer.bookings}
-            </Link>
-            <Link href="/admin" className="inline-flex min-h-11 items-center text-[0.82rem] text-sage transition hover:text-forest">
-              {t.footer.staff}
             </Link>
             <BackToTop label={t.footer.backToTop} />
           </div>

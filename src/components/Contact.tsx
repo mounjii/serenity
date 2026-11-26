@@ -27,6 +27,13 @@ export default async function Contact() {
     });
   }
   if (email) items.push({ icon: MailIcon, label: t.contact.email, value: email, href: `mailto:${email}` });
+  items.push({
+    icon: PinIcon,
+    label: t.contact.visitUs,
+    value: t.contact.location,
+    href: mapHref,
+    external: true,
+  });
   items.push({ icon: ClockIcon, label: t.contact.hours, value: t.contact.hoursValue });
 
   return (

@@ -182,7 +182,7 @@ export default function LanguageSwitcher({
         }
       >
         {variant === "icon" ? (
-          <GlobeIcon className="h-5 w-5" />
+          <TranslateIcon className="h-5 w-5" />
         ) : (
           <>
             {SHORT[locale]}
@@ -195,12 +195,15 @@ export default function LanguageSwitcher({
   );
 }
 
-function GlobeIcon({ className }: { className?: string }) {
+function TranslateIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-      <circle cx="12" cy="12" r="8.25" />
-      <path d="M3.75 12h16.5" />
-      <path d="M12 3.75c2.2 2.35 3.4 5.2 3.4 8.25s-1.2 5.9-3.4 8.25c-2.2-2.35-3.4-5.2-3.4-8.25s1.2-5.9 3.4-8.25Z" />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m5 8 6 6" />
+      <path d="m4 14 6-6 2-3" />
+      <path d="M2 5h12" />
+      <path d="M7 2h1" />
+      <path d="m22 22-5-10-5 10" />
+      <path d="M14 18h6" />
     </svg>
   );
 }

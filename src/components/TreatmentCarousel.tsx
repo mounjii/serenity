@@ -72,11 +72,7 @@ export default function TreatmentCarousel({
             {swipeLabel}
             <ArrowRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
           </p>
-          <Link href={viewAllHref} className="me-1 hidden items-center gap-1.5 text-[0.9rem] font-medium text-ink sm:inline-flex">
-            {viewAll}
-            <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
-          </Link>
-          <button type="button" onClick={() => slide(-1)} aria-label={prevLabel} className="hidden h-10 w-10 place-items-center rounded-full border border-sand bg-white text-ink transition hover:border-forest sm:grid">
+                    <button type="button" onClick={() => slide(-1)} aria-label={prevLabel} className="hidden h-10 w-10 place-items-center rounded-full border border-sand bg-white text-ink transition hover:border-forest sm:grid">
             <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
           </button>
           <button type="button" onClick={() => slide(1)} aria-label={nextLabel} className="hidden h-10 w-10 place-items-center rounded-full border border-sand bg-white text-ink transition hover:border-forest sm:grid">
@@ -114,6 +110,16 @@ export default function TreatmentCarousel({
             </div>
           </Reveal>
         ))}
+      </div>
+
+      <div className="mt-8 flex justify-center sm:mt-10">
+        <Link
+          href={viewAllHref}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest bg-white px-6 text-[0.88rem] font-medium text-forest transition hover:bg-forest hover:text-white"
+        >
+          {viewAll}
+          <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+        </Link>
       </div>
     </div>
   );

@@ -4,10 +4,10 @@ import GalleryGrid, { type GalleryGroup } from "./GalleryGrid";
 import Reveal from "./Reveal";
 
 const GROUP_INDEXES = [
-  { key: "rooms", indexes: [0, 1, 3] },
-  { key: "atmosphere", indexes: [4, 5] },
-  { key: "experience", indexes: [2] },
-  { key: "details", indexes: [6, 7] },
+  { key: "entrance", indexes: [0, 1] },
+  { key: "lounge", indexes: [3, 4] },
+  { key: "rooms", indexes: [5, 6, 7, 8] },
+  { key: "duo", indexes: [2, 9] },
 ] as const;
 
 export default async function Gallery() {

@@ -24,6 +24,8 @@ const en = {
     confirmationTitle: "Your reservation — THAI PRAKHOP",
     privacyTitle: "Privacy Policy — THAI PRAKHOP",
     privacyDescription: "How THAI PRAKHOP collects, uses and protects your personal data.",
+    termsTitle: "Terms of Use — THAI PRAKHOP",
+    termsDescription: "The rules for booking and visiting THAI PRAKHOP and for using this website.",
     accountTitle: "Your account — THAI PRAKHOP",
     accountDescription: "Sign in to see your bookings and manage your THAI PRAKHOP account.",
   },
@@ -141,27 +143,29 @@ const en = {
     next: "Next photos",
     close: "Close photo",
     groups: {
+      entrance: "Entrance",
+      lounge: "Relaxation Lounge",
       rooms: "Treatment Rooms",
-      atmosphere: "Spa Atmosphere",
-      experience: "Massage Experience",
-      details: "Wellness Details",
+      duo: "Duo Room",
     },
     fallbackAlt: "THAI PRAKHOP salon",
     alts: [
-      "Massage room with a Thai silk table cover and candles",
-      "Treatment room with a massage table and a lounge sofa",
-      "Traditional Thai massage mat lit by lanterns",
-      "Candle-lit massage room with lotus flowers",
-      "Waiting area with an elephant painting",
-      "Reception desk in the warm-lit hallway",
-      "Wooden shelf with lanterns and candles",
-      "Reception counter with Thai balms and herbal products",
+      "THAI PRAKHOP storefront with the herbal compress sign",
+      "Salon entrance with the THAI PRAKHOP banner and painted glass doors",
+      "Duo massage room with two tables dressed in Thai silk",
+      "Relaxation lounge with armchairs and a Thai mural",
+      "Lounge seating by the windows in warm light",
+      "Massage table with a Thai silk cover and candles",
+      "Treatment room with Thai massage paintings",
+      "Massage table with a fresh towel beneath Thai artwork",
+      "Treatment room with a patterned silk cover and wall lamps",
+      "Duo room seen from above with two prepared massage tables",
     ],
   },
   reels: {
     eyebrow: "On Instagram",
     title: "Our Reels",
-    text: "Short glimpses of the salon — the same vertical format as Instagram.",
+    text: "Short glimpses of the salon.",
     swipe: "Swipe",
     follow: "Follow us",
     clipLabel: "THAI PRAKHOP Instagram reel",
@@ -177,11 +181,12 @@ const en = {
     call: "Call now",
     callUs: "Call us",
     visitUs: "Visit us",
+    location: "MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA",
     email: "Email",
     hours: "Opening hours",
     hoursValue: "Monday – Sunday · 10:00 – 22:00",
     greeting: "Hello THAI PRAKHOP, I would like some information.",
-    address: "2nd floor, 42 Ave Al Haouz, Rabat 10140",
+    address: "MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA",
     mapTitle: "Map showing THAI PRAKHOP",
   },
   footer: {
@@ -190,7 +195,7 @@ const en = {
     rights: "© {year} THAI PRAKHOP. All rights reserved.",
     privacy: "Privacy Policy",
     bookings: "Bookings",
-    staff: "Salon dashboard",
+    terms: "Terms of Use",
     backToTop: "Back to top",
   },
   bookBar: { hours: "Every day · 10:00 – 22:00" },
@@ -540,7 +545,7 @@ const en = {
         title: "Who we are",
         blocks: [
           {
-            p: "THAI PRAKHOP (“we”) is a massage salon located at 2nd floor, 42 Ave Al Haouz, Rabat 10140, Morocco. We are responsible for the personal data collected through this website.",
+            p: "THAI PRAKHOP (“we”) is a massage salon located at MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA, Morocco. We are responsible for the personal data collected through this website.",
           },
         ],
       },
@@ -643,6 +648,98 @@ const en = {
     ] as { title: string; blocks: PrivacyBlock[] }[],
     contactTitle: "Contact us",
     contactIntro: "For any question about your data or this policy:",
+    contactPhone: "Phone / WhatsApp:",
+    contactEmail: "Email:",
+    contactSalon: "At the salon:",
+    book: "Book a massage",
+    backHome: "Back to home",
+  },
+  terms: {
+    eyebrow: "Legal",
+    title: "Terms of Use",
+    updated: "Last updated: {date}",
+    intro:
+      "These terms explain how booking and visiting THAI PRAKHOP works, and the rules for using this website. By booking a treatment or using the site, you accept them.",
+    sections: [
+      {
+        title: "Who we are",
+        blocks: [
+          { p: "THAI PRAKHOP is a massage salon located at MAGASIN N°07 C SAAD 1 Avenue MOULAY ABDELLA HARHOURA, TEMARA, Morocco. This website belongs to THAI PRAKHOP." },
+        ],
+      },
+      {
+        title: "Booking",
+        blocks: [
+          { p: "You can book online, by phone or by WhatsApp. A booking is confirmed once you receive our confirmation." },
+          { p: "Please give a real name and a phone number where we can reach you. We may contact you to confirm, move or cancel an appointment if needed." },
+        ],
+      },
+      {
+        title: "Arrival, changes and cancellation",
+        blocks: [
+          {
+            ul: [
+              "Please arrive a few minutes before your appointment.",
+              "If you arrive late, your session may be shortened so the next guest is not kept waiting; the full price still applies.",
+              "If you cannot come, please let us know as early as possible by phone or WhatsApp so we can offer the time to someone else.",
+              "After repeated missed appointments without notice, we may refuse new online bookings.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Prices and payment",
+        blocks: [
+          { p: "Prices shown on the website are in Moroccan dirhams (MAD) and may change. The price shown when you book applies to that booking. Payment is made at the salon, before or after your session; no payment is taken online." },
+        ],
+      },
+      {
+        title: "Your health",
+        blocks: [
+          { p: "Our massages are wellness treatments, not medical care. Before your session, please tell your therapist about any health condition, injury, allergy, pregnancy or recent surgery. If you are unsure whether a massage is right for you, ask your doctor first." },
+          { p: "Your therapist may adapt or stop a treatment if they believe it could be unsafe for you." },
+        ],
+      },
+      {
+        title: "Respect in the salon",
+        blocks: [
+          { p: "THAI PRAKHOP offers professional, therapeutic massage only. Any inappropriate behaviour or request ends the session immediately, with the full price due, and we may refuse future bookings." },
+        ],
+      },
+      {
+        title: "Personal belongings",
+        blocks: [
+          { p: "Please keep valuables with you. THAI PRAKHOP is not responsible for lost or stolen items left in the salon." },
+        ],
+      },
+      {
+        title: "Customer accounts",
+        blocks: [
+          { p: "If you create an account, keep your sign-in details private and the information in your profile accurate. We may suspend an account that is misused." },
+        ],
+      },
+      {
+        title: "Use of this website",
+        blocks: [
+          { p: "The texts, photos, videos and logo on this website belong to THAI PRAKHOP and may not be copied or reused without our permission. We do our best to keep the information on the site correct and up to date, but it may sometimes contain errors." },
+          { p: "How we handle your personal data is explained in our Privacy Policy." },
+        ],
+      },
+      {
+        title: "Applicable law",
+        blocks: [
+          { p: "These terms are governed by Moroccan law. In case of disagreement, we will first look for a friendly solution with you." },
+        ],
+      },
+      {
+        title: "Changes to these terms",
+        blocks: [
+          { p: "We may update these terms from time to time. The date at the top of this page shows when they were last changed." },
+        ],
+      },
+    ] as { title: string; blocks: PrivacyBlock[] }[],
+    contactTitle: "Contact us",
+    contactIntro: "For any question about these terms:",
     contactPhone: "Phone / WhatsApp:",
     contactEmail: "Email:",
     contactSalon: "At the salon:",
