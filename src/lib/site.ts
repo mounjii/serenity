@@ -35,4 +35,5 @@ export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/share/1A4BEnsect/",
 } as const;
 
-export const GOOGLE_REVIEW_URL = "https://g.page/r/Cb1fS01ZnfTPEAE/review";
+/** Opens Google's "write a review" box for the THAI PRAKHOP listing. */
+export const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJATv99-sNpw0RoxaZPW_yFYI";

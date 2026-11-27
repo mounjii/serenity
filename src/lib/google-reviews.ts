@@ -3,13 +3,13 @@ import { unstable_cache } from "next/cache";
 export type GoogleRating = { rating: number; count: number };
 
 /** Last confirmed public listing, used only when Google does not answer. */
-const FALLBACK: GoogleRating = { rating: 5, count: 11 };
+const FALLBACK: GoogleRating = { rating: 5, count: 1 };
 
-const PLACE_ID = "ChIJwUDJ4XNrpw0RvV9LTVmd9M8";
+const PLACE_ID = "ChIJATv99-sNpw0RoxaZPW_yFYI";
 
 /** Public Maps preview for this one place. `hl=en` keeps the "N reviews" label stable. */
 const PREVIEW_URL =
-  "https://www.google.com/maps/preview/place?hl=en&gl=ma&pb=!1m14!1s0x0:0xcff49d594d4b5fbd!3m12!1m3!1d26484.34928390865!2d-6.9249394!3d33.92714015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1";
+  "https://www.google.com/maps/preview/place?hl=en&gl=ma&pb=!1m14!1s0x0:0x8215f26f3d9916a3!3m12!1m3!1d26484.34928390865!2d-6.9249394!3d33.92714015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1";
 
 function reviewCount(node: unknown[], depth: number): number | null {
   for (const item of node) {
@@ -68,7 +68,7 @@ async function readLive(): Promise<GoogleRating> {
   return rating;
 }
 
-const readCached = unstable_cache(readLive, ["touch-sense-google-rating"], { revalidate: 60 * 60 });
+const readCached = unstable_cache(readLive, ["thai-prakhop-google-rating"], { revalidate: 60 * 60 });
 
 /** Rating and review count for THAI PRAKHOP, refreshed from Google about once an hour. */
 export async function getGoogleRating(): Promise<GoogleRating> {
