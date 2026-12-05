@@ -1,5 +1,8 @@
-/** Public address of the site, used for canonical links, the sitemap and share previews. */
-export const SITE_URL = (process.env.SITE_URL?.trim() || "https://touchsensespa.com").replace(/\/+$/, "");
+/**
+ * Public address of the site, used for canonical links, the sitemap, robots, share previews and
+ * structured data. SITE_URL in the hosting panel overrides it (e.g. for a staging address).
+ */
+export const SITE_URL = (process.env.SITE_URL?.trim() || "https://thaiprakhop.com").replace(/\/+$/, "");
 
 export const SITE_NAME = "THAI PRAKHOP";
 
