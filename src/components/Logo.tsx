@@ -27,7 +27,7 @@ export default function Logo({
       {variant === "stacked" ? (
         <Image
           src="/images/logo-stack-v3.png"
-          alt=""
+          alt={ALT}
           width={915}
           height={829}
           className="h-28 w-auto object-contain sm:h-36"
@@ -35,7 +35,7 @@ export default function Logo({
       ) : (
         <Image
           src="/images/logo-wordmark-v3.png"
-          alt=""
+          alt={ALT}
           width={921}
           height={244}
           priority

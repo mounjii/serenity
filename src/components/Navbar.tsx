@@ -172,6 +172,7 @@ export default function Navbar({
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
 
+            <LanguageSwitcher className="hidden lg:block" />
             <LanguageSwitcher variant="icon" className="lg:hidden" />
             <button
               type="button"

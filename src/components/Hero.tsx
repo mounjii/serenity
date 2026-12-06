@@ -55,7 +55,7 @@ export default async function Hero() {
             {t.hero.brand}
           </p>
           <h1 className="animate-fade-up mt-3 max-w-full text-[clamp(1.65rem,6.8vw,1.95rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-ink sm:mt-4 sm:text-[clamp(1.85rem,4.2vw,3.35rem)] sm:leading-[1.08]" style={{ animationDelay: "0.34s" }}>
-            <span className="block whitespace-nowrap">{t.hero.title1}</span>
+            <span className="block whitespace-nowrap">{t.hero.title1}</span>{" "}
             <span className="block">{t.hero.title2}</span>
           </h1>
           <p className="animate-fade-up mt-4 max-w-md text-[0.95rem] leading-relaxed text-sage sm:mt-5 sm:text-[1.05rem]" style={{ animationDelay: "0.52s" }}>
@@ -85,9 +85,9 @@ export default async function Hero() {
               className="inline-flex min-h-12 w-full items-center justify-center gap-1 whitespace-nowrap bg-transparent px-0 text-[0.72rem] text-sage sm:w-auto sm:gap-1.5 sm:px-5 sm:text-[0.9rem]"
             >
               <GoogleIcon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-              <span className="font-medium whitespace-nowrap text-ink">{t.testimonials.google}</span>
+              <span className="font-medium whitespace-nowrap text-ink">{t.testimonials.google}</span>{" "}
               <span className="h-3.5 w-px bg-black/15" aria-hidden />
-              <span className="font-semibold text-ink">{google.rating.toFixed(1)}</span>
+              <span className="font-semibold text-ink">{google.rating.toFixed(1)}</span>{" "}
               <span className="flex gap-0.5" aria-hidden>
                 {Array.from({ length: 5 }, (_, star) => (
                   <StarIcon
