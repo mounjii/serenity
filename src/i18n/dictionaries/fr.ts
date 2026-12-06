@@ -2,10 +2,10 @@ import type { Dictionary } from "./en";
 
 const fr: Dictionary = {
   meta: {
-    title: "THAI PRAKHOP — Massage thaï et spa à Rabat",
+    title: "THAI PRAKHOP — Massage thaï et spa à Harhoura / Témara, près de Rabat",
     description:
-      "Massage thaï, massage à l’huile, réflexologie et plus encore à Rabat (Av. Al Haouz). Thérapeutes professionnels, ouvert tous les jours de 10:00 à 22:00. Réservez en ligne en une minute.",
-    reservationTitle: "Réserver un massage à Rabat — THAI PRAKHOP",
+      "Massage thaï, massage à l’huile, réflexologie et plus encore à Harhoura / Témara, près de Rabat. Thérapeutes professionnels, ouvert tous les jours de 10:00 à 22:00. Réservez en ligne en une minute.",
+    reservationTitle: "Réserver un massage à Harhoura / Témara, près de Rabat — THAI PRAKHOP",
     reservationDescription: "Choisissez votre soin, un horaire, et confirmez votre réservation en une minute.",
     confirmationTitle: "Votre réservation — THAI PRAKHOP",
     privacyTitle: "Politique de confidentialité — THAI PRAKHOP",
@@ -176,7 +176,7 @@ const fr: Dictionary = {
     mapTitle: "Carte indiquant THAI PRAKHOP",
   },
   footer: {
-    blurb: "Massage thaï authentique et bien-être à Rabat.",
+    blurb: "Massage thaï authentique et bien-être à Harhoura / Témara, près de Rabat.",
     treatments: "Soins",
     rights: "© {year} THAI PRAKHOP. Tous droits réservés.",
     privacy: "Confidentialité",

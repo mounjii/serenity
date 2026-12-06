@@ -16,10 +16,10 @@ export type PrivacyBlock = { p: string; link?: { text: string; href: string } } 
 
 const en = {
   meta: {
-    title: "THAI PRAKHOP — Thai Massage & Spa in Rabat",
+    title: "THAI PRAKHOP — Thai Massage & Spa in Harhoura / Témara, near Rabat",
     description:
-      "Thai massage, oil massage, reflexology and more in Rabat (Ave Al Haouz). Professional therapists, open every day 10:00–22:00. Book online in a minute.",
-    reservationTitle: "Book a massage in Rabat — THAI PRAKHOP",
+      "Thai massage, oil massage, reflexology and more in Harhoura / Témara, near Rabat. Professional therapists, open every day 10:00–22:00. Book online in a minute.",
+    reservationTitle: "Book a massage in Harhoura / Témara, near Rabat — THAI PRAKHOP",
     reservationDescription: "Choose your treatment, pick a time and confirm your reservation in a minute.",
     confirmationTitle: "Your reservation — THAI PRAKHOP",
     privacyTitle: "Privacy Policy — THAI PRAKHOP",
@@ -190,7 +190,7 @@ const en = {
     mapTitle: "Map showing THAI PRAKHOP",
   },
   footer: {
-    blurb: "Authentic Thai massage and wellness in Rabat.",
+    blurb: "Authentic Thai massage and wellness in Harhoura / Témara, near Rabat.",
     treatments: "Treatments",
     rights: "© {year} THAI PRAKHOP. All rights reserved.",
     privacy: "Privacy Policy",

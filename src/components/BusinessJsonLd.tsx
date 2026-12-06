@@ -56,6 +56,7 @@ export default async function BusinessJsonLd() {
     email: salonEmail(),
     address: { "@type": "PostalAddress", ...BUSINESS_ADDRESS },
     geo: { "@type": "GeoCoordinates", latitude, longitude },
+    areaServed: ["Harhoura", "Témara", "Rabat"],
     hasMap: MAP_URL,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
